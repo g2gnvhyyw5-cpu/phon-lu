@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陆淮序的手机</title>
+<style>
+:root{--bg:#090b0f;--panel:#11151c;--panel2:#171d26;--line:#28313d;--muted:#8d98a8;--text:#edf1f5;--accent:#c5a878;--red:#a95e61;--green:#779b86}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#222b36 0,#0b0e13 42%,#060709 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:28px 14px}
+.shell{width:min(100%,410px);height:min(850px,calc(100vh - 36px));min-height:650px;background:#050608;border:1px solid #424b57;border-radius:48px;padding:10px;box-shadow:0 30px 100px #000b,0 0 0 5px #151a21, inset 0 0 0 1px #69717b;position:relative}
+.phone{height:100%;width:100%;border-radius:39px;overflow:hidden;background:#0d1118;position:relative;display:flex;flex-direction:column}
+.status{height:34px;padding:9px 24px 0;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2px;z-index:3;color:#f4f5f6}
+.status .right{display:flex;gap:7px;align-items:center}
+.dynamic{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:92px;height:25px;border-radius:20px;background:#020304;z-index:4}
+.screen{flex:1;position:relative;overflow:hidden}
+.wallpaper{position:absolute;inset:0;background:linear-gradient(155deg,#27303a 0%,#101720 44%,#090c11 100%);overflow:hidden}
+.wallpaper:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff10;border-radius:50%;top:90px;left:-155px;box-shadow:0 0 0 28px #ffffff06,0 0 0 70px #ffffff04}
+.wallpaper:after{content:"";position:absolute;width:240px;height:240px;background:linear-gradient(140deg,#c2a67a22,#8d9aa511);filter:blur(2px);border-radius:50%;right:-90px;bottom:70px}
+.lock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:76px 24px 24px;background:linear-gradient(#0a0d12a8,#0a0d12b8)}
+.date{font-size:13px;color:#c5cbd3;letter-spacing:2px}
+.clock{font-size:76px;font-weight:250;letter-spacing:-4px;margin-top:7px;line-height:1.1}
+.lockhint{margin-top:8px;font-size:12px;color:#aab3bf;letter-spacing:1px}
+.lockspacer{flex:1}
+.notification{width:100%;background:#ffffff17;border:1px solid #ffffff18;border-radius:18px;padding:13px 15px;margin-bottom:10px;backdrop-filter:blur(18px);cursor:pointer}
+.nrow{display:flex;justify-content:space-between;color:#c8d0d9;font-size:10px;margin-bottom:7px;letter-spacing:1px}
+.notification b{font-size:13px;font-weight:600}.notification p{font-size:12px;color:#d4d9df;margin:5px 0 0;line-height:1.5}
+.unlock{border:1px solid #ffffff55;border-radius:30px;padding:11px 22px;font-size:12px;letter-spacing:2px;background:#ffffff10;color:#f2f4f6;cursor:pointer;margin:12px 0 14px}
+.home{display:none;position:absolute;inset:0;background:linear-gradient(155deg,#202a35,#111720 55%,#0b0f15);padding:22px 19px 18px}
+.homehead{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 27px}
+.homehead small{font-size:11px;color:#aab4c0;letter-spacing:1.5px}.homehead strong{font-size:14px;font-weight:500}
+.widget{border:1px solid #ffffff12;background:#ffffff09;border-radius:19px;padding:14px 16px;margin-bottom:25px}
+.widget .wtop{display:flex;justify-content:space-between;color:#aab4c0;font-size:11px;letter-spacing:1px}
+.widget .wtitle{font-size:18px;margin-top:8px;font-weight:450}.widget .wsub{font-size:11px;color:#9aa5b3;margin-top:5px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:23px 12px}
+.app{border:0;background:none;color:var(--text);padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
+.appicon{height:54px;width:54px;border-radius:17px;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,#394654,#202a36);border:1px solid #ffffff20;box-shadow:0 7px 18px #0005}
+.app:nth-child(2) .appicon{background:linear-gradient(145deg,#45605b,#263d3a)}
+.app:nth-child(3) .appicon{background:linear-gradient(145deg,#74634e,#40362b)}
+.app:nth-child(4) .appicon{background:linear-gradient(145deg,#48566c,#283243)}
+.app:nth-child(5) .appicon{background:linear-gradient(145deg,#6a5152,#3d2e32)}
+.app:nth-child(6) .appicon{background:linear-gradient(145deg,#525b68,#303744)}
+.app span{font-size:10px;color:#d9dfe6}
+.dock{position:absolute;bottom:14px;left:18px;right:18px;border-radius:23px;background:#ffffff12;border:1px solid #ffffff18;padding:11px 13px;display:flex;justify-content:space-around;backdrop-filter:blur(15px)}
+.dock button{background:none;border:0;color:#e9edf2;font-size:20px;cursor:pointer}
+.appview{display:none;position:absolute;inset:0;background:#0e131a;z-index:5;flex-direction:column}
+.appbar{height:54px;display:flex;align-items:center;padding:0 17px;border-bottom:1px solid var(--line);gap:12px;background:#111720}
+.back{border:0;background:none;color:#d7c5a3;font-size:23px;cursor:pointer;padding:0 5px}
+.appbar h2{font-size:15px;font-weight:550;margin:0;flex:1}.appbar small{font-size:10px;color:var(--muted)}
+.appcontent{overflow:auto;flex:1;padding:17px 16px 26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.muted{color:var(--muted)}.tiny{font-size:10px;color:var(--muted)}.gold{color:var(--accent)}
+.btn{border:1px solid #596575;background:#1a222d;color:#e8edf2;border-radius:10px;padding:9px 12px;font-size:12px;cursor:pointer}
+.btn.primary{border-color:#9d8765;background:#51432f;color:#fff1d8}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.profile{display:flex;gap:12px;align-items:center}.avatar{height:46px;width:46px;border-radius:50%;background:linear-gradient(145deg,#9b8a74,#35404c);display:grid;place-items:center;font-size:18px;color:#171b20}
+.post{padding:15px 0;border-bottom:1px solid var(--line)}.post:last-child{border:0}.post p{font-size:13px;line-height:1.8;margin:10px 0;color:#e0e5eb}.postmeta{font-size:10px;color:#84909e;display:flex;gap:14px}
+.chatlist .chat{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.chat .avatar{height:40px;width:40px;font-size:14px}.chattext{flex:1;min-width:0}.chattext b{font-size:13px;font-weight:550}.chattext p{font-size:11px;color:#909baa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0 0}
+.msg{max-width:83%;padding:10px 12px;border-radius:13px;margin:10px 0;font-size:12px;line-height:1.65}.msg.them{background:#1c2631;border:1px solid #2a3745}.msg.me{background:#34463f;margin-left:auto;border:1px solid #496257}.time{text-align:center;color:#75808e;font-size:10px;margin:15px}
+.photoGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.photo{height:125px;border-radius:10px;background:linear-gradient(145deg,#39434d,#171e27);border:1px solid #ffffff12;display:flex;align-items:end;padding:9px;font-size:10px;color:#d7dce2;position:relative;overflow:hidden}.photo:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#b6a07a22;top:-70px;right:-30px}.photo span{position:relative}
+.note{font-family:Georgia,"Songti SC",serif;background:#d9d0bd;color:#25231f;padding:20px;border-radius:3px;box-shadow:0 8px 20px #0004;line-height:1.9;font-size:13px;white-space:pre-line}
+.searchbar{background:#1a222c;border:1px solid #303b49;border-radius:12px;padding:11px;color:#9da8b5;font-size:12px;margin-bottom:13px}
+.result{padding:13px 0;border-bottom:1px solid var(--line)}.result b{font-size:13px}.result p{font-size:11px;line-height:1.7;color:#9da8b5;margin:6px 0}
+.toast{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#d7d0c4;color:#1b1d20;border-radius:20px;padding:9px 15px;font-size:11px;z-index:20;white-space:nowrap;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1}
+.homeindicator{height:5px;width:110px;border-radius:9px;background:#dfe3e7;opacity:.75;position:absolute;bottom:7px;left:50%;transform:translateX(-50%);z-index:10}
+.overlay{display:none;position:absolute;inset:0;background:#000a;z-index:12;align-items:center;justify-content:center;padding:25px}.modal{width:100%;background:#151c25;border:1px solid #35404e;border-radius:18px;padding:18px}.modal h3{font-size:15px;margin:0 0 9px}.modal p{font-size:12px;color:#aeb8c4;line-height:1.7}
+@media(max-height:700px){.shell{height:calc(100vh - 20px);min-height:620px}.lock{padding-top:50px}.clock{font-size:65px}.widget{margin-bottom:18px}.apps{gap:17px 12px}}
+</style>
+</head>
+<body>
+<div class="shell"><div class="phone">
+ <div class="status"><span>16:28</span><span class="right">▮▮▮　◉　▰</span></div><div class="dynamic"></div>
+ <div class="screen">
+  <div class="wallpaper"></div>
+  <section class="lock" id="lock">
+   <div class="date">12月24日　星期四</div><div class="clock">16:28</div><div class="lockhint">星期四 · 多云</div>
+   <div class="lockspacer"></div>
+   <div class="notification" onclick="unlock()"><div class="nrow"><span>微信 · 现在</span><span>通知</span></div><b>阿K</b><p>陆先生把手机落在书房了。您要我送过去吗？</p></div>
+   <div class="notification" onclick="unlock()"><div class="nrow"><span>微博 · 12分钟前</span><span>通知</span></div><b>特别关注</b><p>陆淮序刚刚发布了一条新微博。</p></div>
+   <button class="unlock" onclick="unlock()">轻触进入</button>
+  </section>
+  <section class="home" id="home">
+   <div class="homehead"><div><small>THURSDAY · DEC 24</small><br><strong>陆淮序的 iPhone</strong></div><span class="tiny">●●●</span></div>
+   <div class="widget"><div class="wtop"><span>今日概览</span><span>16:28</span></div><div class="wtitle">天气不错，适合出门。</div><div class="wsub">但陆淮序今天没有出门。</div></div>
+   <div class="apps">
+    <button class="app" onclick="openApp('weibo')"><div class="appicon">◉</div><span>微博</span></button>
+    <button class="app" onclick="openApp('wechat')"><div class="appicon">▣</div><span>微信</span></button>
+    <button class="app" onclick="openApp('photos')"><div class="appicon">▧</div><span>照片</span></button>
+    <button class="app" onclick="openApp('notes')"><div class="appicon">▤</div><span>备忘录</span></button>
+    <button class="app" onclick="openApp('browser')"><div class="appicon">⌕</div><span>浏览器</span></button>
+    <button class="app" onclick="openApp('files')"><div class="appicon">▱</div><span>文件</span></button>
+   </div>
+   <div class="dock"><button onclick="openApp('wechat')">▣</button><button onclick="openApp('photos')">▧</button><button onclick="openApp('browser')">⌕</button><button onclick="openApp('notes')">▤</button></div>
+  </section>
+  <section class="appview" id="appview">
+   <div class="appbar"><button class="back" onclick="closeApp()">‹</button><h2 id="appTitle">微博</h2><small id="appSub">已同步</small></div>
+   <div class="appcontent" id="appContent"></div>
+  </section>
+ </div>
+ <div class="toast" id="toast"></div><div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+ <div class="homeindicator"></div>
+</div></div>
+<script>
+let clues=new Set(),opened=new Set(),replyCount=0;
+const $=id=>document.getElementById(id);
+function unlock(){$('lock').style.display='none';$('home').style.display='block';}
+function closeApp(){$('appview').style.display='none';$('home').style.display='block';}
+function toast(t){let el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1900)}
+function clue(id,msg){if(!clues.has(id)){clues.add(id);toast(msg)}else toast('你已经看过这条了。')}
+function openApp(name){$('home').style.display='none';$('appview').style.display='flex';opened.add(name);let titles={weibo:'微博',wechat:'微信',photos:'照片',notes:'备忘录',browser:'Safari',files:'文件'};$('appTitle').textContent=titles[name];$('appSub').textContent='陆淮序';let c=$('appContent');c.innerHTML='';
+if(name==='weibo') c.innerHTML=`
+ <div class="card"><div class="profile"><div class="avatar">陆</div><div><b style="font-size:13px">陆淮序</b><div class="tiny">@今天也不想上班　·　关注 218 / 粉丝 37</div></div></div><p class="tiny" style="margin:12px 0 0">个人简介：随便发发。别关注我。</p></div>
+ <div class="row"><b style="font-size:13px">最新动态</b><span class="tiny">刚刚刷新</span></div>
+ <div class="post"><div class="tiny">今天 15:46</div><p>婚姻生活最大的变化：以前出门不用报备，现在出门要先回答「去哪、和谁、几点回来」。</p><div class="postmeta"><span>♡ 0</span><span>评论 0</span><span>转发 0</span><span onclick="clue('wb1','发现一条被隐藏的互动记录')" style="cursor:pointer">···</span></div></div>
+ <div class="post"><div class="tiny">昨天 23:18</div><p>有些人看起来挺正常的。只是正常的定义可能和普通人不太一样。</p><div class="postmeta"><span>♡ 1</span><span>评论 0</span><span>转发 0</span></div></div>
+ <div class="post"><div class="tiny">12月21日</div><p>今天有人问我是不是恋爱脑。我说不是，我是结婚了。对方沉默了很久。</p><div class="postmeta"><span>♡ 3</span><span>评论 1</span><span>转发 0</span></div></div>
+ <div class="card"><div class="row"><b style="font-size:12px">特别关注</b><span class="tiny">1 条新动态</span></div><p style="font-size:12px;line-height:1.7;color:#aeb8c4">你发现一个没有头像、没有昵称的账号，每条微博都在陆淮序发出后几分钟内访问主页。它从不点赞，也不评论。</p><button class="btn" onclick="clue('secretaccount','你记下了这个账号的访问时间。')">查看访问记录</button></div>`;
+if(name==='wechat') c.innerHTML=`
+ <div class="chatlist">
+ <div class="chat" onclick="chat('阿K')"><div class="avatar">K</div><div class="chattext"><div class="row"><b>阿K</b><span class="tiny">15:52</span></div><p>陆先生把手机落在书房了。您要我送过去吗？</p></div></div>
+ <div class="chat" onclick="chat('沈宁哲')"><div class="avatar">沈</div><div class="chattext"><div class="row"><b>沈宁哲</b><span class="tiny">昨天</span></div><p>你手机在我这里。</p></div></div>
+ <div class="chat" onclick="chat('工作群')"><div class="avatar">越</div><div class="chattext"><div class="row"><b>越界项目沟通群</b><span class="tiny">周二</span></div><p>柯谨：会议纪要已发，请查收。</p></div></div>
+ <div class="chat" onclick="chat('周既明')"><div class="avatar">周</div><div class="chattext"><div class="row"><b>周既明</b><span class="tiny">周一</span></div><p>你家那位最近还查岗吗？</p></div></div></div>
+ <p class="tiny" style="margin-top:18px">选择一个聊天窗口查看最近消息。</p>`;
+if(name==='photos') c.innerHTML=`
+ <div class="row" style="margin-bottom:12px"><b style="font-size:13px">最近项目</b><span class="tiny">共 146 张照片</span></div><div class="photoGrid">
+ <div class="photo" onclick="photo('雨夜的车窗')"><span>雨夜的车窗 · 12/23</span></div><div class="photo" onclick="photo('餐桌上的两只杯子')"><span>餐桌 · 12/22</span></div><div class="photo" onclick="photo('一张模糊的背影')"><span>模糊的背影 · 12/18</span></div><div class="photo" onclick="photo('旧相册')"><span>旧相册 · 归档</span></div><div class="photo" onclick="photo('书房窗边')"><span>书房窗边 · 12/14</span></div><div class="photo" onclick="photo('一张被隐藏的照片')"><span>已隐藏 · 1 张</span></div></div>
+ <div class="card" style="margin-top:14px"><b style="font-size:12px">最近删除</b><p class="tiny">没有项目。</p></div>`;
+if(name==='notes') c.innerHTML=`
+ <div class="row" style="margin-bottom:12px"><b style="font-size:13px">所有备忘录</b><span class="tiny">最近编辑</span></div>
+ <div class="card" onclick="note('shopping')" style="cursor:pointer"><b style="font-size:13px">采购清单</b><p class="tiny">咖啡豆、洗衣液、胃药……</p></div>
+ <div class="card" onclick="note('draft')" style="cursor:pointer"><b style="font-size:13px">微博草稿</b><p class="tiny">未发布 · 1 条</p></div>
+ <div class="card" onclick="note('private')" style="cursor:pointer"><div class="row"><b style="font-size:13px">不要忘记</b><span class="gold">⌑</span></div><p class="tiny">已锁定 · 需要面容 ID</p></div>`;
+if(name==='browser') c.innerHTML=`
+ <div class="searchbar">⌕　搜索或输入网站名称</div><div class="card"><div class="tiny">常用网站</div><div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="search('酒店')">酒店预订</button><button class="btn" onclick="search('心理咨询')">心理咨询</button><button class="btn" onclick="search('礼物')">礼物搜索</button><button class="btn" onclick="search('旧照片修复')">旧照片修复</button></div></div><div class="result"><b>最近浏览</b><p>如何判断一个人是不是在故意回避话题</p></div><div class="result"><b>最近浏览</b><p>结婚后个人空间应该保留多少</p></div><div class="result"><b>最近浏览</b><p>如何让一个人停止在社交平台上撩闲</p></div><div class="result"><b>最近浏览</b><p>老城区旧宅产权查询</p></div>`;
+if(name==='files') c.innerHTML=`
+ <div class="card"><div class="row"><b style="font-size:13px">iCloud 云盘</b><span class="tiny">已同步</span></div><p class="tiny">最近使用 · 3 个文件夹</p></div>
+ <div class="card" onclick="file('合同')" style="cursor:pointer">▰　合同 <span class="tiny">　12 项</span></div><div class="card" onclick="file('工作资料')" style="cursor:pointer">▰　工作资料 <span class="tiny">　38 项</span></div><div class="card" onclick="file('归档')" style="cursor:pointer">▰　归档 <span class="tiny">　需要验证</span></div>`;
+}
+function chat(who){let c=$('appContent');let data={
+'阿K':[['陆先生把手机落在书房了。','阿K'],['您要我送过去吗？','阿K'],['不用。','陆淮序'],['他自己会回来拿。','陆淮序'],['明白。','阿K'],['另外，您上次让我查的旧宅资料已经整理好了。','阿K']] ,
+'沈宁哲':[['你手机在我这里。','沈宁哲'],['看到了。','陆淮序'],['密码没换。','陆淮序'],['我知道。','沈宁哲'],['……你知道还问？','陆淮序'],['确认一下。','沈宁哲'],['确认什么？','陆淮序'],['确认哥哥没打算换掉我。','沈宁哲']] ,
+'工作群':[['会议纪要已发，请查收。','阿K'],['收到。','陆淮序'],['陆先生，沈总问您今晚是否回宅。','阿K'],['你们集团没有别的事做吗？','陆淮序'],['有。','阿K'],['所以我只是代为转达。','阿K']],
+'周既明':[['你家那位最近还查岗吗？','周既明'],['你怎么这么关心我婚姻状况。','陆淮序'],['纯粹好奇。','周既明'],['那你最好保持好奇，不要实践。','陆淮序'],['……懂了。','周既明']]};
+let arr=data[who];$('appTitle').textContent=who;$('appSub').textContent='聊天记录';c.innerHTML='<div class="time">以下是最近的聊天记录</div>'+arr.map(m=>`<div class="msg ${m[1]==='陆淮序'?'me':'them'}">${m[0]}</div>`).join('')+(who==='阿K'?'<button class="btn" onclick="clue(\'oldhouse\',\'你记下了旧宅资料这条线索。')">记下「旧宅资料」</button>':'')+(who==='沈宁哲'?'<button class="btn" onclick="clue(\'passcode\',\'密码没有更换。这个细节似乎很重要。')">查看聊天细节</button>':'');}
+function photo(which){if(which==='一张被隐藏的照片'){clue('hiddenphoto','相册需要再次验证……验证成功。');showModal('隐藏照片','照片里是很久以前的陆淮序和沈宁哲。拍摄日期被改过，但原始信息还在：六年前的冬天。');}else if(which==='旧相册'){clue('oldalbum','你打开了一个很久没动过的相簿。');showModal('旧相册','几张旧照片：陆家院子、少年时期的陆淮序，以及一张被裁掉半边的合照。照片背面写着：「带他回家。」');}else showModal('照片详情',which+'。画面很普通，但陆淮序把它留在了收藏夹。');}
+function note(type){let content={shopping:'咖啡豆\\n洗衣液\\n胃药（记得提醒他吃）\\n\\n——别买薄荷味的，他不喜欢。',draft:'有时候觉得婚姻像合租。\\n区别是合租室友不会问我几点回家。\\n\\n算了，发出去又要被某人看见。\\n\\n[草稿保存于 23:41]',private:'这条备忘录被锁定。\\n\\n提示问题：他第一次叫我回家时，说了什么？\\n\\n输入正确的提示词：带他回家'};showModal(type==='private'?'锁定备忘录':'备忘录',content[type],type==='private'?'<button class="btn primary" onclick="unlockNote()">尝试打开</button>':'');}
+function unlockNote(){showModal('备忘录已解锁','「带他回家。」\\n\\n后来我把门关上了。\\n他没有再问过我，愿不愿意回去。\\n\\n——陆淮序');clue('lockednote','你解锁了一条私人备忘录。')}
+function search(q){let data={酒店:'最近搜索：两人入住 · 可取消 · 不需要实名备注。',心理咨询:'最近浏览：如何处理长期愧疚感，以及对亲密关系的回避。',礼物:'最近搜索：男士腕表、钢笔、定制相框。',旧照片修复:'最近搜索：修复老照片中的划痕；保留原始拍摄日期。'};showModal('搜索记录 · '+q,data[q]);clue('search'+q,'你发现一条搜索记录。')}
+function file(name){if(name==='归档'){showModal('归档文件夹','文件夹已加密。里面有一份陆家旧宅的产权资料，以及一份未发送的转让协议。<br><br><button class="btn primary" onclick="clue(\'transfer\',\'你发现了一份未发送的转让协议。');showModal('文件摘要','转让协议拟将旧宅部分产权转至沈宁哲名下。文件未签字，创建日期是两年前。')">查看文件摘要</button>');}else showModal(name,'文件夹里是常规资料。你翻了几页，没有发现特别的东西。');}
+function showModal(title,body,extra=''){ $('modal').innerHTML=`<h3>${title}</h3><p>${body}</p><div class="row" style="margin-top:16px">${extra}<button class="btn" onclick="closeModal()">关闭</button></div>`;$('overlay').style.display='flex';}
+function closeModal(){$('overlay').style.display='none'}
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal()});
+</script>
+</div></div>
+</body></html>
